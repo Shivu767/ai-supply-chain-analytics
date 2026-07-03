@@ -1,0 +1,6 @@
+sku_id,brand_name,region,current_stock_level,daily_burn_rate,warehouse_received_days_ago,outbound_ship_days_ago,total_units_ordered
+SKU-00001,AlphaRetail,North-IN,450,25,12,4,1200
+SKU-00002,OmegaGoods,South-IN,-5,40,3,1,850
+SKU-00003,DeltaLogistics,West-IN,1200,65,5,8,150
+SKU-00004,SigmaBrands,East-IN,12,35,2,1,2200
+SKU-00005,AlphaRetail,West-IN,80,15,10,2,45
