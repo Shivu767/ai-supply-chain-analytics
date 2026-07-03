@@ -4,41 +4,38 @@ from datetime import datetime
 
 def load_and_clean_data():
     """
-    Simulates loading high-volume raw retail operations data 
-    and preparing it for supply chain performance analysis.
+    Loads raw retail operations data from the repository's data folder
+    and prepares it for supply chain performance analysis.
     """
     print(f"[{datetime.now().strftime('%H:%M:%S')}] Starting data pipeline initialization...")
     
-    # Simulating a dataset of a 10,000+ SKU portfolio across regional warehouses
-    np.random.seed(42)
-    records = 10500
+    # POINTING DIRECTLY TO YOUR NEW REPOSITORY FILE PATH
+    file_path = "data/simulated_sku_inventory.csv"
     
-    raw_data = {
-        'sku_id': [f"SKU-{i:05d}" for i in range(1, records + 1)],
-        'brand_name': np.random.choice(['AlphaRetail', 'OmegaGoods', 'DeltaLogistics', 'SigmaBrands'], records),
-        'region': np.random.choice(['North-IN', 'South-IN', 'West-IN', 'East-IN'], records),
-        'current_stock_level': np.random.randint(-10, 1500, records), # Intentionally generating negative stock to trigger anomalies
-        'daily_burn_rate': np.random.randint(5, 80, records),
-        'warehouse_received_days_ago': np.random.randint(1, 15, records),
-        'outbound_ship_days_ago': np.random.randint(0, 10, records)
-    }
-    
-    df = pd.DataFrame(raw_data)
-    print(f"Loaded {len(df)} simulated operational records successfully.")
-    return df
+    try:
+        # Reading the CSV data text and turning it into a Pandas DataFrame
+        df = pd.read_csv(file_path)
+        print(f"Loaded {len(df)} operational records successfully from {file_path}.")
+        return df
+    except FileNotFoundError:
+        print(f"🚨 CRITICAL ERROR: The file could not be found at '{file_path}'. Check your folders!")
+        return None
 
 def run_ai_anomaly_detection(df):
     """
     Applies automated heuristic evaluation rules (AI for Data Analysis framework)
     to isolate handling errors, operational bottlenecks, and data gaps.
     """
+    if df is None:
+        print("Pipeline aborted: No data available to analyze.")
+        return None
+        
     print("\nExecuting automated anomaly detection logic...")
     
     # Rule 1: Identify data collection errors (Negative Inventory)
     negative_stock_mask = df['current_stock_level'] < 0
     
     # Rule 2: Identify process bottlenecks (Fulfillment logic delays)
-    # If received days is smaller than outbound days, it implies a chronological tracking anomaly
     tracking_anomaly_mask = df['warehouse_received_days_ago'] < df['outbound_ship_days_ago']
     
     # Rule 3: Identify critical stock-out risks
@@ -63,4 +60,6 @@ if __name__ == "__main__":
     # Execute the end-to-end data validation process
     raw_inventory_df = load_and_clean_data()
     processed_inventory_df = run_ai_anomaly_detection(raw_inventory_df)
-    print(f"\n[{datetime.now().strftime('%H:%M:%S')}] Pipeline execution completed. Cleaned data ready for Power BI consumption.")
+    
+    if processed_inventory_df is not None:
+        print(f"\n[{datetime.now().strftime('%H:%M:%S')}] Pipeline execution completed. Cleaned data ready for Power BI consumption.")
