@@ -9,7 +9,7 @@ def load_and_clean_data():
     """
     print(f"[{datetime.now().strftime('%H:%M:%S')}] Starting data pipeline initialization...")
     
-    # POINTING DIRECTLY TO YOUR NEW REPOSITORY FILE PATH
+    # POINTING DIRECTLY TO YOUR REPOSITORY FILE PATH
     file_path = "data/simulated_sku_inventory.csv"
     
     try:
@@ -35,18 +35,18 @@ def run_ai_anomaly_detection(df):
     # Rule 1: Identify data collection errors (Negative Inventory)
     negative_stock_mask = df['current_stock_level'] < 0
     
-    # Rule 2: Identify process bottlenecks (Fulfillment logic delays)
+    # Rule 2: Identify process bottlenecks (Fulfillment logic delays / Reverse timelines)
     tracking_anomaly_mask = df['warehouse_received_days_ago'] < df['outbound_ship_days_ago']
     
-    # Rule 3: Identify critical stock-out risks
-    df['days_of_inventory'] = df['current_stock_level'] / df['daily_burn_rate']
+    # Rule 3: Identify critical stock-out risks safely (Handling Divide-by-Zero)
+    df['days_of_inventory'] = np.where(df['daily_burn_rate'] > 0, df['current_stock_level'] / df['daily_burn_rate'], 999)
     critical_stock_mask = (df['days_of_inventory'] <= 7) & (df['current_stock_level'] >= 0)
     
-    # Tagging anomalies inside the data structure
+    # Tagging anomalies inside the data structure (Short-Circuit Logic via Assignment Order)
     df['anomaly_status'] = 'Normal Operations'
-    df.loc[negative_stock_mask, 'anomaly_status'] = 'Anomaly: Negative Inventory Balance'
-    df.loc[tracking_anomaly_mask, 'anomaly_status'] = 'Bottleneck: Reverse Timeline Entry'
     df.loc[critical_stock_mask, 'anomaly_status'] = 'SOP Alert: Critical Stock-Out Risk'
+    df.loc[tracking_anomaly_mask, 'anomaly_status'] = 'Bottleneck: Reverse Timeline Entry'
+    df.loc[negative_stock_mask, 'anomaly_status'] = 'Anomaly: Negative Inventory Balance'
     
     # Generate summary metrics for reporting
     summary = df['anomaly_status'].value_counts()
