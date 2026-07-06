@@ -1,6 +1,9 @@
-# ai-supply-chain-analytics
-AI-driven data pipeline and Power BI dashboard for retail inventory optimization and automated process tracking.
 # AI-Driven Supply Chain Analytics & Automated Process Optimization Pipeline
+AI-driven data pipeline and Power BI dashboard for retail inventory optimization and automated process tracking.
+
+## 🎓 Certification & Verification
+This end-to-end supply chain pipeline was built and optimized to meet industry-standard data engineering specifications.
+[Credential Authenticity Here -Coursera;](https://coursera.org/verify/XGB1W6J6JUQR)
 
 ## 📌 Project Overview
 This project demonstrates an end-to-end data pipeline that applies advanced AI workflows to high-volume retail inventory structures. It simulates the management of a complex, multi-brand regional operations portfolio—ingesting data, running automated quality checks, and surfacing operational insights via an interactive dashboard.
