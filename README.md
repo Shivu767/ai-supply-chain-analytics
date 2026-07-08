@@ -3,7 +3,7 @@ AI-driven data pipeline and Power BI dashboard for retail inventory optimization
 
 ## 🎓 Certification & Verification
 This end-to-end supply chain pipeline was built and optimized to meet industry-standard data engineering specifications.
-[Credential Authenticity Here -Coursera;](https://coursera.org/verify/XGB1W6J6JUQR)
+[Credential Authenticity Here -Coursera;](https://coursera.org/share/526ce7ef55898f349b6298d159473375)
 
 ## 📌 Project Overview
 This project demonstrates an end-to-end data pipeline that applies advanced AI workflows to high-volume retail inventory structures. It simulates the management of a complex, multi-brand regional operations portfolio—ingesting data, running automated quality checks, and surfacing operational insights via an interactive dashboard.
